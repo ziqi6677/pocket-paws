@@ -94,7 +94,7 @@ function choose(now){
   }else pose=[0,2,11,10,0][Math.floor(Math.random()*5)];
 }
 function life(){
-  const now=Date.now(),menu=$('#menu').classList.contains('open');
+  const now=Date.now(),menu=!$('#panel').hidden||$('#menu').classList.contains('open');
   stage.classList.toggle('busy',!!tasks.length);
   stage.classList.toggle('controls',menu||!form.hidden);
   if(native)send(menu||drag||!form.hidden?'interactive':'sense');
