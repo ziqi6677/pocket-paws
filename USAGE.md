@@ -1,21 +1,21 @@
-# Pocket Paws 1.3 · 口袋爪爪
+# Pocket Paws 1.3.1 · 口袋爪爪
 
-[下载 Mac 版（1.3）](https://github.com/ziqi6677/pocket-paws/raw/refs/heads/main/PocketPaws-macOS.zip) · 支持 macOS 12 及以上，兼容 Apple Silicon 和 Intel。
+[下载 Mac 版（1.3.1）](https://github.com/ziqi6677/pocket-paws/raw/refs/heads/main/PocketPaws-macOS.zip) · 支持 macOS 12 及以上，兼容 Apple Silicon 和 Intel。
 
 ## 首次安装与打开
 
 1. 下载并解压 `PocketPaws-macOS.zip`，把 `PocketPaws.app` 拖到「应用程序」文件夹，双击打开。升级前请先退出旧版。
 2. 如果看到「Apple 无法验证 PocketPaws」的提示，点「完成」。本版尚未经过 Apple 公证，**请仅在确认下载来源可信后继续**。
 3. 打开苹果菜单  →「系统设置」→「隐私与安全性」，向下滚动到「安全性」。找到「已阻止 ‘PocketPaws’ 以保护 Mac」，点击右侧的 **「仍要打开」**。如果没有看到按钮，请先再次尝试打开应用。
-4. 按系统提示验证身份并确认打开。看到桌面上的小猫或小狗后，把鼠标移到它身边就能看到工具栏。
+4. 按系统提示验证身份并确认打开。看到桌面上的小猫或小狗后，把鼠标移到它身边就能看到工具栏。找不到宠物时，点击菜单栏爪印，选择「找回宠物」。
 
 ![macOS 隐私与安全性设置，PocketPaws 右侧的“仍要打开”按钮](macos-open-anyway.png)
 
 无需关闭系统安全保护。如果提示应用已损坏或含有恶意软件，请停止打开。参阅 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
-<details><summary>核对 1.3 下载包的 SHA-256</summary>
+<details><summary>核对 1.3.1 下载包的 SHA-256</summary>
 
-`02d6138d4e2a1d10caeb8d6dd0b3ab48aba5988e378640cb2910ba984efd4378`
+`49124b8abcca6d71f2e6dbfa26e886e61efed15a9dfc513861e6aa94343d998f`
 
 </details>
 

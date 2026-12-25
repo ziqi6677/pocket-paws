@@ -9,7 +9,7 @@ final class NoRedirect: NSObject, URLSessionTaskDelegate {
         completionHandler(nil)
     }
 }
-final class Companion: NSObject, WKScriptMessageHandler, WKScriptMessageHandlerWithReply, WKNavigationDelegate {
+final class Companion: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKScriptMessageHandlerWithReply, WKNavigationDelegate {
     let win = PetWindow(contentRect: NSRect(x:0,y:0,width:320,height:360), styleMask:.borderless, backing:.buffered, defer:false)
     let page = Bundle.main.url(forResource:"pet",withExtension:"html")!
     var web: WKWebView!
@@ -17,7 +17,36 @@ final class Companion: NSObject, WKScriptMessageHandler, WKScriptMessageHandlerW
     var drag: NSPoint?
     var chat: URLSessionDataTask?
     let session = URLSession(configuration:.ephemeral,delegate:NoRedirect(),delegateQueue:.main)
+    let status = NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
+    func installMenu(){
+        status.button?.image=NSImage(systemSymbolName:"pawprint.fill",accessibilityDescription:"Pocket Paws")
+        if status.button?.image == nil {status.button?.title="🐾"}
+        status.button?.toolTip="口袋爪爪 1.3.1"
+        let menu=NSMenu()
+        menu.addItem(withTitle:"找回宠物",action:#selector(reveal),keyEquivalent:"").target=self
+        menu.addItem(withTitle:"重新加载宠物",action:#selector(refreshPet),keyEquivalent:"").target=self
+        menu.addItem(.separator())
+        menu.addItem(withTitle:"退出口袋爪爪",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q").target=NSApp
+        status.menu=menu
+    }
+    @objc func reveal(){
+        reset()
+        win.ignoresMouseEvents=false
+        win.orderFrontRegardless()
+        web.evaluateJavaScript("if(typeof speak==='function') speak('我在这里呀！')")
+    }
+    @objc func refreshPet(){
+        reveal()
+        previous=""
+        web.reload()
+    }
+    func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool)->Bool {
+        reveal()
+        return true
+    }
+    func webViewWebContentProcessDidTerminate(_ webView:WKWebView){refreshPet()}
     func start(){
+        installMenu()
         let config = WKWebViewConfiguration()
         config.userContentController.add(self,name:"pet")
         config.userContentController.addScriptMessageHandler(self,contentWorld:.page,name:"model")
@@ -38,7 +67,7 @@ final class Companion: NSObject, WKScriptMessageHandler, WKScriptMessageHandlerW
         decisionHandler(action.request.url?.path == page.path && action.request.url?.isFileURL == true ? .allow : .cancel)
     }
     func reset(){
-        guard let f=NSScreen.main?.visibleFrame else{return}
+        guard let f=(NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main)?.visibleFrame else{return}
         win.setFrameOrigin(NSPoint(x:f.maxX-345,y:f.minY+25))
     }
     func userContentController(_ c:WKUserContentController,didReceive m:WKScriptMessage,replyHandler:@escaping (Any?,String?)->Void){
@@ -94,5 +123,6 @@ final class Companion: NSObject, WKScriptMessageHandler, WKScriptMessageHandlerW
 let app=NSApplication.shared
 app.setActivationPolicy(.accessory)
 let pet=Companion()
+app.delegate=pet
 pet.start()
 app.run()
